@@ -1,0 +1,7 @@
+{
+  "name": "nokoshi",
+  "owner": { "name": "Nokoshi" },
+  "plugins": [
+    { "name": "nokoshi", "source": "./", "description": "Describe a character, get an animated pixel-art sprite. Or have Claude draw one by hand in the same style." }
+  ]
+}

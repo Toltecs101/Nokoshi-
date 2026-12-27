@@ -1,0 +1,13 @@
+{
+  "name": "nokoshi",
+  "version": "1.0.0",
+  "description": "Pixel-art characters in the Nokoshi style: big hats, tiny companions, dense hand-placed detail, drag and smear animation. Describe a character and get an animated sprite in seconds, or have Claude draw and animate one by hand. No image generation.",
+  "keywords": [
+    "pixel-art",
+    "sprites",
+    "character",
+    "animation",
+    "gamedev"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,8 @@
+// What the place this page runs in allows. On a normal web page files are downloaded with a link. Inside a claude.ai artifact, downloads and
+// asking Claude go through the page's own capabilities, which may be missing, so everything here answers "can" before it is offered.
+const inside = !!window.claude?.use; let dl = null, sample = null; const tell = [];
+if (inside) { window.claude.use('downloads').then(d => { dl = d; tell.forEach(f => f()); }).catch(() => {}); window.claude.use('sample').then(s => { sample = s; tell.forEach(f => f()); }).catch(() => {}); }
+export const onchange = f => tell.push(f), canSave = () => !inside || !!dl, canAsk = () => !!sample, isArtifact = inside;
+export async function save(name, data, type) { const blob = data instanceof Blob ? data : new Blob([data], { type }); if (inside) { if (!dl) throw new Error('This page can’t save files here.'); return dl.save({ filename: name, data: blob }); } const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 20000); }
+export async function copy(text) { try { await navigator.clipboard.writeText(text); return true; } catch { const t = document.createElement('textarea'); t.value = text; t.style.cssText = 'position:fixed;opacity:0'; document.body.append(t); t.select(); let ok = false; try { ok = document.execCommand('copy'); } catch { /* not allowed here */ } t.remove(); return ok; } }
+export const askClaude = (prompt, signal) => sample(prompt, { signal, modelTier: 'default' }).then(r => r.text);

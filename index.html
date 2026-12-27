@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Nokoshi maker</title>
+<meta name="claude:search" content="A pixel-art character maker. Describe anyone in plain words, such as a grumpy fox wizard with a birthday cake for a hat, and get a detailed animated sprite with idle, walk, run, attack and more. Change any part or color by tapping, or by typing what should be different. Export sprite sheets, GIFs and layers. Also holds the Nokoshi Fifty: 52 hand-made characters with 238 moves and frame notes.">
+<meta name="description" content="Describe a character in plain words and get a detailed, animated pixel-art sprite.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#2e222f"><meta name="color-scheme" content="dark">
+<link rel="icon" href="app/icon.png"><link rel="apple-touch-icon" href="app/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app/style.css"></head>
+<body>
+<header><h1>Nokoshi</h1><nav aria-label="Pages"><a href="#make" id="to-make" aria-current="page">Make</a><a href="#cast" id="to-cast">The first fifty</a></nav></header>
+
+<main id="make">
+ <section class="left">
+  <div class="stick">
+   <div class="stage"><canvas id="view" role="img" aria-label="Your character, animated"></canvas><button id="pause" class="pill dark">Pause</button><button id="undo" class="pill dark" disabled>Undo</button></div>
+   <div class="who"><input id="name" aria-label="Name" maxlength="24" autocomplete="off" spellcheck="false"><p id="line"></p></div>
+   <div id="moves" class="row" role="group" aria-label="Choose a move"></div>
+  </div>
+  <form id="ask"><label for="text">Describe anyone, or anything</label>
+   <textarea id="text" rows="3" maxlength="1000" enterkeyhint="go" autocapitalize="sentences"></textarea>
+   <div class="go"><button class="main" id="go">Make it</button><button type="button" id="again" class="soft">Another take</button><button type="button" id="dice" class="soft">Surprise me</button></div>
+  </form>
+  <div id="read" aria-live="polite"></div>
+ </section>
+ <section class="right">
+  <form id="tweak"><label for="change">Change something</label><div class="line"><input id="change" type="text" enterkeyhint="go" placeholder="make the hat red, add an owl, no scarf" autocomplete="off"><button class="main">Change</button></div></form>
+  <h2>Parts</h2><div id="slots"></div><div id="adds"></div>
+  <h2>Colors</h2><div id="tints" class="row" role="group" aria-label="What to color"></div><div id="ramps"></div>
+  <h2>Keep it</h2>
+  <div id="keep"><button id="save" class="main">Save to my cast</button><button id="share" class="soft">Copy link</button><button id="export" class="soft">Export</button><button id="load" class="soft">Load a recipe</button></div><input type="file" id="file" accept=".json,.txt,application/json,text/plain" hidden><p id="told" role="status"></p>
+  <div id="mine-box" hidden><h2>My cast</h2><div id="mine"></div></div>
+  <h2>Not in the box?</h2><p class="hint">The library is big, but not endless. An AI can draw the missing part for you: it answers with a recipe, and the recipe draws itself here.</p><button id="more" class="soft">Draw something new with AI</button>
+ </section>
+</main>
+
+<main id="cast" hidden></main>
+<p id="flash" aria-hidden="true" hidden></p>
+
+<dialog id="picker" aria-labelledby="pick-title"><div class="head"><h2 id="pick-title"></h2><button class="pill" id="pick-close">Done</button></div><input id="pick-find" type="search" placeholder="Search" aria-label="Search parts" autocomplete="off"><div id="pick-grid"></div></dialog>
+<dialog id="exports" aria-labelledby="ex-title"><div class="head"><h2 id="ex-title">Export</h2><button class="pill" data-close>Done</button></div><div id="ex-list"></div><p id="ex-told" role="status"></p></dialog>
+<dialog id="ai" aria-labelledby="ai-title"><div class="head"><h2 id="ai-title">Draw something new</h2><button class="pill" data-close>Done</button></div>
+ <label for="ai-text">What should it be?</label><textarea id="ai-text" rows="3" maxlength="800"></textarea><label class="check"><input type="checkbox" id="ai-keep" checked> Start from the character on the stage</label>
+ <button id="ai-ask" class="main" hidden>Ask Claude to draw it</button><button id="ai-copy" class="main">Copy the prompt</button><p class="hint" id="ai-how">Paste it into Claude or any other AI chat, then paste the answer here.</p>
+ <label for="ai-back">The answer</label><textarea id="ai-back" rows="4" spellcheck="false" autocapitalize="off"></textarea><button id="ai-use" class="soft">Use this answer</button><p id="ai-told" role="status"></p></dialog>
+<footer><div id="pal" aria-hidden="true"></div><p>Every color comes from the 64-color palette <a href="https://lospec.com/palette-list/resurrect-64">Resurrect 64</a>. Every pixel is drawn by code, on your device.</p><p id="count"></p></footer>
+<noscript><p class="hint">This page draws with JavaScript, so it needs JavaScript turned on.</p></noscript>
+<script type="module" src="app/main.js"></script>
+</body></html>
